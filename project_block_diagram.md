@@ -29,7 +29,6 @@ flowchart TB
         direction LR
         O1["Optuna<br/>하이퍼파라미터<br/>자동 탐색"]
         O2["드리프트 감지<br/>& 자동 재학습"]
-        O3["Claude AI<br/>분석 & 코드 수정"]
     end
 
     subgraph DASHBOARD["⑤ 예측 정비 대시보드"]
@@ -142,13 +141,6 @@ flowchart TD
         EV3{"드리프트<br/>감지?"}
     end
 
-    subgraph CLAUDE["Claude AI 분석"]
-        CL1["성능 변화 분석"]
-        CL2["과적합 위험도 평가"]
-        CL3{"코드 수정<br/>필요?"}
-        CL4["model.py 자동 수정"]
-    end
-
     LOG["📁 로그 저장<br/>(JSON + 마크다운 + 그래프)"]
     BEST{"최고 성능<br/>갱신?"}
     SAVE["🏆 모델 저장<br/>(best_model.pt)"]
@@ -166,12 +158,7 @@ flowchart TD
     TR4 --> EVAL
     EV1 --> EV2 --> EV3
     EV3 -- "Yes" --> DP1
-    EV3 -- "No" --> CLAUDE
-
-    CL1 --> CL2 --> CL3
-    CL3 -- "Yes" --> CL4
-    CL3 -- "No" --> LOG
-    CL4 --> LOG
+    EV3 -- "No" --> LOG
 
     LOG --> BEST
     BEST -- "Yes" --> SAVE --> WAIT
@@ -182,7 +169,6 @@ flowchart TD
     style OPTUNA fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
     style TRAIN fill:#fff3e0,stroke:#e65100,stroke-width:2px
     style EVAL fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style CLAUDE fill:#fce4ec,stroke:#c62828,stroke-width:2px
     style SAVE fill:#fff9c4,stroke:#f57f17,stroke-width:2px
 ```
 
@@ -225,18 +211,16 @@ flowchart LR
     B["최적 파라미터로<br/>LSTM 학습"]
     C["테스트 평가<br/>(MAE, RMSE)"]
     D["드리프트 감지<br/>(이동평균 기반)"]
-    E["Claude AI<br/>분석 + 코드 수정"]
-    F["로그 저장<br/>+ 모델 갱신"]
+    E["로그 저장<br/>+ 모델 갱신"]
 
-    A --> B --> C --> D --> E --> F
-    F -->|"무한 반복"| A
+    A --> B --> C --> D --> E
+    E -->|"무한 반복"| A
 
     style A fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
     style B fill:#fff3e0,stroke:#e65100,stroke-width:2px
     style C fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
     style D fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style E fill:#fce4ec,stroke:#c62828,stroke-width:2px
-    style F fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style E fill:#fff9c4,stroke:#f57f17,stroke-width:2px
 ```
 
 ---
@@ -247,7 +231,6 @@ flowchart LR
 |------|------|
 | 딥러닝 프레임워크 | PyTorch (BiLSTM, Attention) |
 | 하이퍼파라미터 최적화 | Optuna (TPE Sampler, MedianPruner) |
-| AI 분석 에이전트 | Claude API (자동 분석 + 코드 수정) |
 | 데이터 전처리 | Pandas, NumPy, scikit-learn |
 | GPU 가속 | CUDA AMP (혼합 정밀도 학습) |
 | 시각화 | Matplotlib |
